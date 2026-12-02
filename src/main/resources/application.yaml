@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: reliability-platform
+
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        options:
+          model: qwen/qwen3.8-27b
+          temperature: 0.2
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/reliability_platform
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    access-secret: ${ACCESS_SECRET_KEY}
+    refresh-secret: ${REFRESH_SECRET_KEY}
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+  cookie:
+    secure: false # Local HTTP development only
+
+  storage:
+    repositories-path: ./data/repositories
+github:
+  app:
+    id: ${GITHUB_APP_ID}
+    slug: ${GITHUB_APP_SLUG}
+    private-key-path: ${GITHUB_PRIVATE_KEY_PATH}
+
+
