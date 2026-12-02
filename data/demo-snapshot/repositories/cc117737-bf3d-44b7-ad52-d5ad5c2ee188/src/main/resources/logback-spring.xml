@@ -1,0 +1,35 @@
+
+<configuration>
+
+    <!-- Existing console appender -->
+    <appender name="JSON_CONSOLE"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeMdcKeyName>request_id</includeMdcKeyName>
+            <customFields>{"service":"E-commerce"}</customFields>
+        </encoder>
+
+    </appender>
+
+    <!-- New HTTP appender -->
+    <appender name="HTTP_LOG"
+              class="com.siddu.ecommerce.HttpLogAppender">
+
+        <endpoint>http://localhost:8080/ai-moniter/logs</endpoint>
+
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeMdcKeyName>request_id</includeMdcKeyName>
+            <customFields>
+                {"service":"E-commerce","applicationId":"bcf9a8bf-d1f2-4516-af7b-fa2ae9db413b"}
+            </customFields>
+        </encoder>
+
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="JSON_CONSOLE"/>
+        <appender-ref ref="HTTP_LOG"/>
+    </root>
+
+</configuration>
